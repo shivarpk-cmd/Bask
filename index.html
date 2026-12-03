@@ -84,7 +84,7 @@ h1{font-size:20px}
 /* ---- stat box hover animation + Net PNL highlight ---- */
 .stat{transition:transform .2s ease,box-shadow .2s ease,background .2s ease,outline-color .2s ease;outline:1px solid transparent;position:relative}
 .stat:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 8px 20px rgba(0,0,0,.18);background:var(--card);outline-color:var(--accent);z-index:2}
-.stat.ed:hover{transform:none;box-shadow:none}.capbt{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.capbt button{padding:3px 10px;font-size:12px}.cape{padding:0 6px;font-size:13px;line-height:1.4;margin-left:4px;vertical-align:middle}
+.stat.ed:hover{transform:none;box-shadow:none}.capbt{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.capbt button{padding:3px 10px;font-size:12px}.capl{display:flex;align-items:center;justify-content:space-between;gap:6px}.capl span{min-width:0;overflow:hidden;text-overflow:ellipsis}.cape{flex:none;padding:1px 8px;font-size:11px;line-height:1.4;position:relative;z-index:3}
 .stat.hl{background:color-mix(in srgb,var(--accent) 14%,var(--card));outline:2px solid var(--accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent);animation:hlpulse 2.4s ease-in-out infinite}
 .stat.hl .l{color:var(--accent);font-weight:700}
 .stat.hl .v{font-size:clamp(16px,1.3vw + 8px,23px)}
@@ -583,7 +583,7 @@ function overview(){
   const capStat=()=>{
     if(isAd&&capEdit){const cv=man?S.capOv:Math.round(autoCap*100)/100;
       return sw(`<div class="stat ed"><div class="l">Capital (\u20b9)</div><div class="v"><input id="capI" type="number" min="0" step="any" inputmode="decimal" value="${esc(cv)}" style="width:100%;box-sizing:border-box"><div class="capbt"><button type="button" class="p" id="capS">Save</button><button type="button" id="capA">Use auto</button><button type="button" id="capC">Cancel</button></div></div></div>`)}
-    return `<div class="stat"><div class="l">Capital${man?' (manual)':''}</div><div class="v">\u20b9 ${f(tinv)}${isAd?` <button type="button" id="capE" class="cape" title="Edit capital manually" aria-label="Edit capital">\u270e</button>`:''}</div>${man&&isAd?`<div class="note" style="margin:2px 0 0">Auto: \u20b9 ${f(autoCap)}</div>`:''}</div>`};
+    return `<div class="stat"><div class="l capl"><span>Capital${man?' (manual)':''}</span>${isAd?`<button type="button" id="capE" class="cape" title="Edit capital manually" aria-label="Edit capital">\u270e Edit</button>`:''}</div><div class="v">\u20b9 ${f(tinv)}</div>${man&&isAd?`<div class="note" style="margin:2px 0 0">Auto: \u20b9 ${f(autoCap)}</div>`:''}</div>`};
   el.innerHTML=`<div class="card"><h2>Performance overview</h2><div class="grid">`+
     capStat()+stat('Net PNL','\u20b9 '+f(tpa),cls(tpa)).replace('class="stat"','class="stat hl"')+stat('ROI',roi==null?'\u2014':f(roi)+' %',roi==null?'':cls(roi))+stat('Today PNL ('+fdm(tdD)+')','\u20b9 '+f(tdP),cls(tdP))+
     sw(stat('Best day ('+fdm(bd.d)+')','₹ '+f(bd.p),cls(bd.p)))+sw(stat('Worst day ('+fdm(wd.d)+')','₹ '+f(wd.p),cls(wd.p)))+
