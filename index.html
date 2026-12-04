@@ -537,7 +537,7 @@ function chart(title,kind,ser,labels,mode){
       const gw=pw/N*.8,bw=gw/ser.length;
       se.v.forEach((v,i)=>{if(v==null)return;const x0=L+i*pw/N+pw/N*.1+j*bw,y1=y(Math.max(v,0)),y2=y(Math.min(v,0));
         s+=`<rect x="${x0}" y="${y1}" width="${Math.max(bw-1,1)}" height="${Math.max(y2-y1,1)}" rx="2" style="fill:${se.c==='pn'?(v>=0?'var(--pos)':'var(--neg)'):se.c}"/>`
-        if(Math.abs(v)>0&&bw>=9){const lab=(v>0?'+':'\u2212')+fk(Math.abs(v)),cx=x0+Math.max(bw-1,1)/2,up=v>=0,ty=up?y1-4:y2+4,rot=bw<(lab.length*6+4),fs=bw>=34?11:10,col=v>=0?'var(--pos)':'var(--neg)';
+        if(Math.abs(v)>0&&pw/N>=18){const lab=(v>0?'+':'\u2212')+fk(Math.abs(v)),cx=x0+Math.max(bw-1,1)/2,up=v>=0,ty=up?y1-4:y2+4,rot=false,fs=Math.max(7,Math.min(11,(pw/N)/(lab.length*.6)-.5)),col=v>=0?'var(--pos)':'var(--neg)';
           s+=rot?`<text transform="translate(${cx+3.5},${ty}) rotate(-90)" text-anchor="${up?'start':'end'}" font-size="${fs}" font-weight="600" style="fill:${col}">${lab}</text>`:`<text x="${cx}" y="${up?ty:ty+8}" text-anchor="middle" font-size="${fs}" font-weight="600" style="fill:${col}">${lab}</text>`}});
     }
   });
