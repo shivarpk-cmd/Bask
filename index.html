@@ -522,10 +522,10 @@ function chart(title,kind,ser,labels,mode){
   const W=640,H=230,L=58,R=12,T=14,B=30,N=labels.length,pw=W-L-R;
   const all=[0];ser.forEach(s=>s.v.forEach(x=>x!=null&&all.push(x)));
   let lo=Math.min(...all),hi=Math.max(...all);if(lo===hi)hi=lo+1;
-  const pd=(hi-lo)*.08;if(lo<0)lo-=pd;if(hi>0)hi+=pd;
+  const pd=(hi-lo)*(kind==='line'?.08:.16);if(lo<0)lo-=pd;if(hi>0)hi+=pd;
   const y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
   const x=i=>kind==='line'?L+(N>1?i*pw/(N-1):pw/2):L+(i+.5)*pw/N;
-  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;overflow:visible">`;
   for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,yy=y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" style="stroke:var(--line)"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="10" style="fill:var(--muted)">${fk(v)}</text>`}
   s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--muted)" stroke-dasharray="3 3"/>`;
   ser.forEach((se,j)=>{
@@ -536,7 +536,9 @@ function chart(title,kind,ser,labels,mode){
     }else{
       const gw=pw/N*.8,bw=gw/ser.length;
       se.v.forEach((v,i)=>{if(v==null)return;const x0=L+i*pw/N+pw/N*.1+j*bw,y1=y(Math.max(v,0)),y2=y(Math.min(v,0));
-        s+=`<rect x="${x0}" y="${y1}" width="${Math.max(bw-1,1)}" height="${Math.max(y2-y1,1)}" rx="2" style="fill:${se.c==='pn'?(v>=0?'var(--pos)':'var(--neg)'):se.c}"/>`});
+        s+=`<rect x="${x0}" y="${y1}" width="${Math.max(bw-1,1)}" height="${Math.max(y2-y1,1)}" rx="2" style="fill:${se.c==='pn'?(v>=0?'var(--pos)':'var(--neg)'):se.c}"/>`
+        if(Math.abs(v)>0&&bw>=9){const lab=(v>0?'+':'\u2212')+fk(Math.abs(v)),cx=x0+Math.max(bw-1,1)/2,up=v>=0,ty=up?y1-4:y2+4,rot=bw<(lab.length*6+4),fs=bw>=34?11:10,col=v>=0?'var(--pos)':'var(--neg)';
+          s+=rot?`<text transform="translate(${cx+3.5},${ty}) rotate(-90)" text-anchor="${up?'start':'end'}" font-size="${fs}" font-weight="600" style="fill:${col}">${lab}</text>`:`<text x="${cx}" y="${up?ty:ty+8}" text-anchor="middle" font-size="${fs}" font-weight="600" style="fill:${col}">${lab}</text>`}});
     }
   });
   const cw=kind==='line'?(N>1?pw/(N-1):pw):pw/N;
